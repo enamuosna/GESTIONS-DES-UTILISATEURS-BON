@@ -1,0 +1,142 @@
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    font-family:'Segoe UI', sans-serif;
+    background:#f0f4f8;
+    min-height:100vh;
+    padding-bottom:60px;
+}
+
+/* ─── Container ─── */
+.container {
+    max-width:900px;
+    margin:48px auto;
+    padding:0 20px;
+    display:flex; flex-direction:column;
+    align-items:center; gap:32px;
+}
+
+/* ─── Welcome card ─── */
+.welcome {
+    background:#fff; border-radius:16px;
+    padding:40px 56px;
+    box-shadow:0 4px 20px rgba(0,0,0,0.08);
+    text-align:center; width:100%; max-width:560px;
+    animation:fadeInDown 0.4s ease;
+}
+
+@keyframes fadeInDown {
+    from { opacity:0; transform:translateY(-20px); }
+    to   { opacity:1; transform:translateY(0);     }
+}
+
+.avatar-lg {
+    width:80px; height:80px; border-radius:50%;
+    background:linear-gradient(135deg,#00c6ff,#0072ff);
+    display:inline-flex; align-items:center; justify-content:center;
+    color:#fff; font-size:28px; font-weight:700;
+    margin-bottom:20px;
+    box-shadow:0 6px 20px rgba(0,114,255,0.3);
+    animation:popIn 0.5s cubic-bezier(0.175,0.885,0.32,1.275);
+}
+
+@keyframes popIn {
+    from { transform:scale(0.5); opacity:0; }
+    to   { transform:scale(1);   opacity:1; }
+}
+
+.welcome h2 {
+    color:#1e293b; font-size:24px;
+    font-weight:700; margin-bottom:6px;
+}
+
+.welcome .email {
+    color:#64748b; font-size:14px;
+    display:flex; align-items:center;
+    justify-content:center; gap:6px; margin-top:4px;
+}
+.welcome .email i { color:#94a3b8; font-size:13px; }
+
+/* ─── Badge rôle ─── */
+.badge {
+    display:inline-flex; align-items:center; gap:6px;
+    padding:5px 16px; border-radius:20px;
+    font-size:12px; font-weight:700; margin-top:14px;
+}
+.badge-admin { background:#e0f0ff; color:#0072ff; }
+.badge-user  { background:#e8f5e9; color:#2e7d32; }
+
+/* ─── Section titre ─── */
+.section-title {
+    width:100%; color:#64748b; font-size:13px;
+    font-weight:600; text-transform:uppercase;
+    letter-spacing:1px;
+    display:flex; align-items:center; gap:8px;
+}
+.section-title::after {
+    content:""; flex:1;
+    height:1px; background:#e2e8f0;
+}
+
+/* ─── Menu cards ─── */
+.menu-cards {
+    display:flex; gap:20px;
+    flex-wrap:wrap; justify-content:center;
+    width:100%;
+}
+
+.menu-card {
+    background:#fff; border-radius:14px;
+    padding:32px 28px;
+    box-shadow:0 4px 16px rgba(0,0,0,0.07);
+    text-align:center; text-decoration:none;
+    min-width:160px; flex:1; max-width:200px;
+    border:2px solid transparent;
+    opacity:0; transform:translateY(20px);
+    transition:transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+/* Animation entrée décalée gérée en JS */
+.menu-card.visible {
+    opacity:1; transform:translateY(0);
+    transition:opacity 0.4s ease, transform 0.4s ease,
+               box-shadow 0.2s, border-color 0.2s;
+}
+
+.menu-card:hover {
+    transform:translateY(-5px);
+    box-shadow:0 12px 32px rgba(0,0,0,0.12);
+    border-color:#e0f0ff;
+}
+
+/* ─── Icônes cards ─── */
+.card-icon {
+    width:56px; height:56px; border-radius:14px;
+    display:inline-flex; align-items:center; justify-content:center;
+    font-size:22px; margin-bottom:14px;
+    transition:transform 0.2s;
+}
+.menu-card:hover .card-icon { transform:scale(1.1); }
+
+.icon-blue  { background:#e0f0ff; color:#0072ff; }
+.icon-green { background:#e8f5e9; color:#2e7d32; }
+.icon-amber { background:#fff8e1; color:#f59e0b; }
+.icon-red   { background:#fdecea; color:#c62828; }
+
+.menu-card .label {
+    color:#1e293b; font-weight:600; font-size:14px;
+}
+.menu-card .desc {
+    color:#94a3b8; font-size:12px; margin-top:4px;
+}
+
+/* ─── Footer ─── */
+footer {
+    background:linear-gradient(135deg,#0f2027,#2c5364);
+    color:rgba(255,255,255,0.6);
+    text-align:center; padding:16px 32px; font-size:13px;
+    position:fixed; bottom:0; width:100%;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+}
+footer i    { color:#00c6ff; }
+footer span { color:#00c6ff; font-weight:600; }
