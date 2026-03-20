@@ -2,9 +2,6 @@ package sn.gesusers.beans;
 
 import java.io.Serializable;
 
-/**
- * JavaBean unifié — contient tous les champs des deux architectures.
- */
 public class Utilisateur implements Serializable {
     private static final long serialVersionUID = 1L;
 
@@ -13,12 +10,11 @@ public class Utilisateur implements Serializable {
     private String  prenom;
     private String  email;
     private String  password;
-    private String  role;      // "ADMIN" ou "USER" (String pour compatibilité)
+    private String  role;
     private boolean actif;
 
     public Utilisateur() {}
 
-    // ── Getters / Setters ─────────────────────────────────────────────────────
     public int     getId()       { return id; }
     public void    setId(int id) { this.id = id; }
 
@@ -40,7 +36,7 @@ public class Utilisateur implements Serializable {
     public boolean isActif()               { return actif; }
     public void    setActif(boolean actif) { this.actif = actif; }
 
-    // ── Helpers ───────────────────────────────────────────────────────────────
+
     private String login;
 
     public String  getLogin()            { return login; }

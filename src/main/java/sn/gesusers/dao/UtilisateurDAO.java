@@ -10,7 +10,6 @@ import java.util.List;
 
 public class UtilisateurDAO {
 
-    // ── Mapping ResultSet → Utilisateur ──────────────────────────────────────
     private Utilisateur map(ResultSet rs) throws SQLException {
         Utilisateur u = new Utilisateur();
         u.setId(rs.getInt("id"));
@@ -23,13 +22,11 @@ public class UtilisateurDAO {
         return u;
     }
 
-    // ── Hash BCrypt sécurisé ──────────────────────────────────────────────────
     private String hashPw(String raw) {
         if (raw == null || raw.isBlank()) return BCrypt.hashpw("changeme", BCrypt.gensalt());
         return raw.startsWith("$2") ? raw : BCrypt.hashpw(raw, BCrypt.gensalt());
     }
 
-    // ── Génère un login unique depuis email ou nom ────────────────────────────
     private String genererLogin(String email, String nom, String prenom) {
         String base;
         if (email != null && email.contains("@")) {
@@ -41,7 +38,7 @@ public class UtilisateurDAO {
         } else {
             base = "user";
         }
-        // S'assurer que le login est unique
+
         String login = base;
         int suffix = 1;
         while (loginExiste(login, -1)) {
@@ -50,7 +47,6 @@ public class UtilisateurDAO {
         return login;
     }
 
-    // ── Authentification par LOGIN ────────────────────────────────────────────
     public Utilisateur authentifier(String login, String password) {
         String sql = "SELECT * FROM utilisateurs WHERE login = ?";
         try (Connection c = DBConnection.getConnection();
@@ -68,7 +64,6 @@ public class UtilisateurDAO {
         return null;
     }
 
-    // ── Authentification par EMAIL ────────────────────────────────────────────
     public Utilisateur authentifierParEmail(String email, String password) {
         String sql = "SELECT * FROM utilisateurs WHERE email = ? AND actif = TRUE";
         try (Connection c = DBConnection.getConnection();
@@ -86,7 +81,6 @@ public class UtilisateurDAO {
         return null;
     }
 
-    // ── Liste tous ────────────────────────────────────────────────────────────
     public List<Utilisateur> findAll() {
         List<Utilisateur> liste = new ArrayList<>();
         try (Connection c = DBConnection.getConnection();
@@ -97,7 +91,6 @@ public class UtilisateurDAO {
         return liste;
     }
 
-    // ── Trouver par ID ────────────────────────────────────────────────────────
     public Utilisateur findById(int id) {
         try (Connection c = DBConnection.getConnection();
              PreparedStatement ps = c.prepareStatement(
@@ -109,7 +102,6 @@ public class UtilisateurDAO {
         return null;
     }
 
-    // ── Créer ─────────────────────────────────────────────────────────────────
     public boolean create(Utilisateur u) {
         // Dériver le login si absent
         String login = (u.getLogin() != null && !u.getLogin().isBlank())
@@ -119,7 +111,7 @@ public class UtilisateurDAO {
         // Rôle par défaut
         String role = (u.getRole() != null && !u.getRole().isBlank()) ? u.getRole() : "USER";
 
-        // SQL avec cast explicite du rôle PostgreSQL
+        // SQL avec cast explicite du role PostgreSQL
         String sql = "INSERT INTO utilisateurs(nom,prenom,email,login,password,role,actif) "
                    + "VALUES(?,?,?,?,?,?::role_type,?)";
 
@@ -145,7 +137,6 @@ public class UtilisateurDAO {
         return false;
     }
 
-    // ── Modifier ADMIN ────────────────────────────────────────────────────────
     public boolean update(Utilisateur u) {
         boolean changePw = (u.getPassword() != null && !u.getPassword().isBlank());
         String role = (u.getRole() != null && !u.getRole().isBlank()) ? u.getRole() : "USER";
@@ -181,7 +172,6 @@ public class UtilisateurDAO {
         return false;
     }
 
-    // ── Modifier profil USER (champs limités — pas login, pas rôle) ───────────
     public boolean updateProfil(Utilisateur u) {
         boolean changePw = (u.getPassword() != null && !u.getPassword().isBlank());
         String sql = changePw
@@ -206,7 +196,6 @@ public class UtilisateurDAO {
         return false;
     }
 
-    // ── Supprimer ─────────────────────────────────────────────────────────────
     public boolean delete(int id) {
         try (Connection c = DBConnection.getConnection();
              PreparedStatement ps = c.prepareStatement(
@@ -217,7 +206,6 @@ public class UtilisateurDAO {
         return false;
     }
 
-    // ── Login déjà utilisé ? ──────────────────────────────────────────────────
     public boolean loginExiste(String login, int excludeId) {
         try (Connection c = DBConnection.getConnection();
              PreparedStatement ps = c.prepareStatement(
@@ -229,7 +217,6 @@ public class UtilisateurDAO {
         return false;
     }
 
-    // ── Email déjà utilisé ? ─────────────────────────────────────────────────
     public boolean emailExiste(String email, int excludeId) {
         try (Connection c = DBConnection.getConnection();
              PreparedStatement ps = c.prepareStatement(
